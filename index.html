@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Howra Makeup - رزرو آنلاین میکاپ و آرایش</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b93;
+            --secondary: #a78bfa;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f8fafc;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf4ff 0%, #f0f9ff 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* هدر و ناوبری */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: var(--dark);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        /* بخش هیرو */
+        .hero {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,107,147,0.1) 0%, rgba(167,139,250,0.1) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .brand-name {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* فرم رزرواسیون */
+        .booking-section {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 3rem auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .booking-form {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,107,147,0.1);
+        }
+
+        /* استایل‌های میکاپ */
+        .makeup-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .makeup-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .makeup-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .makeup-option.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #fff5f7, #f0f9ff);
+            transform: translateY(-5px);
+        }
+
+        .option-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .option-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .option-price {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* سوال شینیون */
+        .shampoo-question {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .shampoo-options {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .shampoo-btn {
+            padding: 12px 30px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .shampoo-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* خلاصه رزرو */
+        .booking-summary {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* دکمه‌ها */
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px rgba(255,107,147,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,147,0.4);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* فوتر */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .booking-section {
+                padding: 2rem 1.5rem;
+                margin: 2rem 1rem;
+            }
+
+            .makeup-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <i class="fas fa-spa"></i>
+                    <span>Howra Makeup</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#booking">رزرو آنلاین</a></li>
+                    <li><a href="#gallery">گالری</a></li>
+                    <li><a href="#contact">تماس با ما</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش اصلی -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>به Howra Makeup خوش آمدید</h1>
+            <p>تخصص ما در ایجاد زیبایی منحصر به فرد برای شماست. با جدیدترین متدهای روز دنیا آماده خدمت‌رسانی هستیم.</p>
+            <a href="#booking" class="btn btn-primary">رزرو نوبت آنلاین</a>
+        </div>
+    </section>
+
+    <!-- فرم رزرواسیون -->
+    <section class="booking-section" id="booking">
+        <h2 class="section-title">رزرو آنلاین نوبت</h2>
+        <form class="booking-form" id="bookingForm">
+            <!-- اطلاعات شخصی -->
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> نام و نام خانوادگی</label>
+                <input type="text" id="name" placeholder="نام کامل خود را وارد کنید" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone"><i class="fas fa-phone"></i> شماره تماس</label>
+                <input type="tel" id="phone" placeholder="09xxxxxxxxx" required>
+            </div>
+
+            <!-- انتخاب سبک میکاپ -->
+            <div class="form-group">
+                <label><i class="fas fa-palette"></i> سبک میکاپ مورد نظر</label>
+                <div class="makeup-options">
+                    <div class="makeup-option" data-type="simple">
+                        <div class="option-icon">💄</div>
+                        <div class="option-title">میکاپ ساده</div>
+                        <div class="option-price">200,000 تومان</div>
+                    </div>
+                    <div class="makeup-option" data-type="medium">
+                        <div class="option-icon">✨</div>
+                        <div class="option-title">میکاپ مدیوم</div>
+                        <div class="option-price">350,000 تومان</div>
+                    </div>
+                    <div class="makeup-option" data-type="heavy">
+                        <div class="option-icon">🌟</div>
+                        <div class="option-title">میکاپ سنگین</div>
+                        <div class="option-price">500,000 تومان</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال شینیون -->
+            <div class="shampoo-question">
+                <label><i class="fas fa-spa"></i> آیا سرویس شینیون نیز نیاز دارید؟</label>
+                <div class="shampoo-options">
+                    <button type="button" class="shampoo-btn" data-shampoo="no">خیر</button>
+                    <button type="button" class="shampoo-btn" data-shampoo="yes">بله (+50,000 تومان)</button>
+                </div>
+            </div>
+
+            <!-- تاریخ و ساعت -->
+            <div class="form-group">
+                <label for="date"><i class="fas fa-calendar"></i> تاریخ مورد نظر</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time"><i class="fas fa-clock"></i> ساعت خروج پیش‌بینی شده</label>
+                <input type="time" id="time" required>
+            </div>
+
+            <!-- خلاصه رزرو -->
+            <div class="booking-summary" id="bookingSummary">
+                <h3>خلاصه رزرو شما:</h3>
+                <div class="summary-item">
+                    <span>سبک میکاپ:</span>
+                    <span id="summaryMakeup">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>سرویس شینیون:</span>
+                    <span id="summaryShampoo">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>بیعانه:</span>
+                    <span>100,000 تومان</span>
+                </div>
+                <div class="summary-item total">
+                    <span>مبلغ قابل پرداخت:</span>
+                    <span>100,000 تومان</span>
+                </div>
+            </div>
+
+            <!-- دکمه پرداخت -->
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-lock"></i> پرداخت بیعانه 100,000 تومان
+            </button>
+        </form>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Howra Makeup</h3>
+                    <p>تخصص در میکاپ و آرایش با کیفیت عالی و جدیدترین متدهای روز دنیا</p>
+                </div>
+                <div class="footer-section">
+                    <h3>تماس با ما</h3>
+                    <p><i class="fas fa-phone"></i> 0912-345-6789</p>
+                    <p><i class="fas fa-envelope"></i> info@howra-makeup.ir</p>
+                </div>
+                <div class="footer-section">
+                    <h3>شبکه‌های اجتماعی</h3>
+                    <p>صفحه اینستاگرام: @howra_makeup</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Howra Makeup. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // انتخاب سبک میکاپ
+        const makeupOptions = document.querySelectorAll('.makeup-option');
+        let selectedMakeup = '';
+
+        makeupOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // حذف کلاس selected از همه گزینه‌ها
+                makeupOptions.forEach(opt => opt.classList.remove('selected'));
+                // اضافه کردن کلاس selected به گزینه انتخاب شده
+                this.classList.add('selected');
+                selectedMakeup = this.getAttribute('data-type');
+                updateSummary();
+            });
+        });
+
+        // انتخاب سرویس شینیون
+        const shampooBtns = document.querySelectorAll('.shampoo-btn');
+        let selectedShampoo = 'no';
+
+        shampooBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                shampooBtns.forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedShampoo = this.getAttribute('data-shampoo');
+                updateSummary();
+            });
+        });
+
+        // به‌روزرسانی خلاصه رزرو
+        function updateSummary() {
+            const summaryMakeup = document.getElementById('summaryMakeup');
+            const summaryShampoo = document.getElementById('summaryShampoo');
+            const bookingSummary = document.getElementById('bookingSummary');
+
+            if (selectedMakeup) {
+                let makeupText = '';
+                switch(selectedMakeup) {
+                    case 'simple': makeupText = 'میکاپ ساده'; break;
+                    case 'medium': makeupText = 'میکاپ مدیوم'; break;
+                    case 'heavy': makeupText = 'میکاپ سنگین'; break;
+                }
+                summaryMakeup.textContent = makeupText;
+            }
+
+            summaryShampoo.textContent = selectedShampoo === 'yes' ? 'دارد' : 'ندارد';
+
+            // نمایش خلاصه اگر میکاپ انتخاب شده باشد
+            if (selectedMakeup) {
+                bookingSummary.style.display = 'block';
+            }
+        }
+
+        // مدیریت ارسال فرم
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedMakeup) {
+                alert('لطفاً سبک میکاپ خود را انتخاب کنید.');
+                return;
+            }
+
+            // در اینجا کد اتصال به درگاه پرداخت قرار می‌گیرد
+            alert('در حال انتقال به درگاه پرداخت...\nمبلغ بیعانه: 100,000 تومان');
+            
+            // شبیه‌سازی پرداخت موفق
+            setTimeout(() => {
+                alert('پرداخت با موفقیت انجام شد!\nنوبت شما با موفقیت رزرو شد.');
+                // ریست فرم
+                this.reset();
+                makeupOptions.forEach(opt => opt.classList.remove('selected'));
+                shampooBtns.forEach(btn => btn.classList.remove('selected'));
+                document.getElementById('bookingSummary').style.display = 'none';
+                selectedMakeup = '';
+                selectedShampoo = 'no';
+            }, 2000);
+        });
+
+        // تنظیم تاریخ حداقل امروز
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+    </script>
+</body>
+</html>
